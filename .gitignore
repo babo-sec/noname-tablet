@@ -1,0 +1,26 @@
+# ─────────────────────────────────────────────────────────────────────────
+# NEVER COMMIT: raw firmware dumps and anything device-unique.
+# These contain IMEI (modem/nvram), DRM/attestation keys (tee/otp),
+# calibration (proinfo/nvdata), lock state (seccfg), SOC_ID/ME_ID and serials.
+# Publishing them would leak private, device-identifying secrets.
+# ─────────────────────────────────────────────────────────────────────────
+firmware-backup/
+*.img
+*.bin
+
+# Probe/tool logs — contain SOC_ID, ME_ID, serialno, fingerprints
+probe-output/
+
+# Third-party tooling (download fresh; see README) and the Python venv
+tools/
+magisk/
+*.apk
+
+# venv / python
+venv/
+__pycache__/
+*.pyc
+
+# OS cruft
+.DS_Store
+Thumbs.db
